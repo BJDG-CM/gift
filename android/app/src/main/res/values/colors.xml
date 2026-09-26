@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#17171A</color>
+    <color name="colorPrimaryDark">#17171A</color>
+    <color name="colorAccent">#FF5B3A</color>
+    <color name="splash_background">#F7F6F3</color>
+    <color name="widget_surface">#FFFFFFFF</color>
+    <color name="widget_row">#FFF4F3F0</color>
+    <color name="widget_ink">#FF17171A</color>
+    <color name="widget_sub">#FF8B8B93</color>
+    <color name="widget_accent">#FFFF5B3A</color>
+    <color name="widget_urgent">#FFE5372B</color>
+    <color name="widget_soon">#FFD98200</color>
+    <color name="widget_ok">#FF14976A</color>
+</resources>

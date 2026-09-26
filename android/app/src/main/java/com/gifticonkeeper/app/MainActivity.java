@@ -7,6 +7,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(GiftOcrPlugin.class);
+        registerPlugin(GiftSystemPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

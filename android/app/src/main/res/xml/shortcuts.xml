@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutId="add"
+        android:shortcutLongLabel="@string/shortcut_add_long"
+        android:shortcutShortLabel="@string/shortcut_add">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="gifticonkeeper://add"
+            android:targetClass="com.gifticonkeeper.app.MainActivity"
+            android:targetPackage="com.gifticonkeeper.app" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_soon"
+        android:shortcutId="soon"
+        android:shortcutLongLabel="@string/shortcut_soon_long"
+        android:shortcutShortLabel="@string/shortcut_soon">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="gifticonkeeper://soon"
+            android:targetClass="com.gifticonkeeper.app.MainActivity"
+            android:targetPackage="com.gifticonkeeper.app" />
+    </shortcut>
+</shortcuts>
