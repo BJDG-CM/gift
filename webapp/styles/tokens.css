@@ -1,0 +1,112 @@
+:root {
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --mono: 'SF Mono', 'Roboto Mono', ui-monospace, Menlo, monospace;
+
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+
+  --gutter: 20px;
+  --tabbar-h: 64px;
+  --tabbar-space: calc(var(--tabbar-h) + var(--safe-bottom) + 20px);
+  --header-h: 56px;
+
+  --r-xs: 8px;
+  --r-s: 12px;
+  --r-m: 16px;
+  --r-l: 22px;
+  --r-xl: 28px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 380ms;
+
+  /* Semantic urgency colours share hue across themes. */
+  --urgent-hue: 6;
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F7F6F3;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F1F0EC;
+  --surface-3: #E7E5E0;
+  --surface-inverse: #17171A;
+  --ink: #141417;
+  --ink-2: #3A3A41;
+  --sub: #7A7A84;
+  --faint: #AEADB4;
+  --line: rgba(20, 20, 28, 0.07);
+  --line-strong: rgba(20, 20, 28, 0.13);
+  --scrim: rgba(12, 12, 16, 0.42);
+  --glass: rgba(250, 249, 247, 0.82);
+  --ink-on-inverse: #FFFFFF;
+
+  --red: #E5372B;
+  --red-soft: #FDEBE8;
+  --amber: #C87700;
+  --amber-soft: #FFF2D9;
+  --green: #11875F;
+  --green-soft: #E2F4EB;
+  --blue: #2F6BFF;
+  --blue-soft: #E8EFFF;
+
+  --shadow-1: 0 1px 2px rgba(16, 16, 24, 0.04), 0 6px 18px -10px rgba(16, 16, 24, 0.12);
+  --shadow-2: 0 2px 6px rgba(16, 16, 24, 0.05), 0 18px 44px -18px rgba(16, 16, 24, 0.28);
+  --shadow-3: 0 30px 80px -24px rgba(16, 16, 24, 0.42);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0D0D0F;
+  --bg-elevated: #161619;
+  --surface: #17171A;
+  --surface-2: #202024;
+  --surface-3: #2B2B30;
+  --surface-inverse: #F4F4F6;
+  --ink: #F4F4F6;
+  --ink-2: #D0D0D6;
+  --sub: #91919B;
+  --faint: #5E5E67;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.13);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --glass: rgba(17, 17, 20, 0.8);
+  --ink-on-inverse: #111114;
+
+  --red: #FF6154;
+  --red-soft: rgba(255, 97, 84, 0.14);
+  --amber: #FFB23F;
+  --amber-soft: rgba(255, 178, 63, 0.14);
+  --green: #3CD28E;
+  --green-soft: rgba(60, 210, 142, 0.14);
+  --blue: #6E97FF;
+  --blue-soft: rgba(110, 151, 255, 0.15);
+
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 22px -12px rgba(0, 0, 0, 0.7);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 22px 50px -18px rgba(0, 0, 0, 0.8);
+  --shadow-3: 0 30px 80px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* Accent palette */
+:root, :root[data-accent='coral'] { --accent: #FF5B3A; --accent-2: #FF8A5B; --accent-ink: #D93E1F; --on-accent: #FFFFFF; }
+:root[data-accent='indigo'] { --accent: #4F5BFF; --accent-2: #7C86FF; --accent-ink: #3440D6; --on-accent: #FFFFFF; }
+:root[data-accent='emerald'] { --accent: #0FA37F; --accent-2: #3CC9A0; --accent-ink: #0A7F63; --on-accent: #FFFFFF; }
+:root[data-accent='rose'] { --accent: #F0457A; --accent-2: #FF7AA2; --accent-ink: #C92A5C; --on-accent: #FFFFFF; }
+:root[data-accent='graphite'] { --accent: #26262B; --accent-2: #505058; --accent-ink: #111114; --on-accent: #FFFFFF; }
+:root[data-theme='dark'][data-accent='graphite'] { --accent: #EDEDF0; --accent-2: #C8C8CE; --accent-ink: #FFFFFF; --on-accent: #111114; }
+:root[data-theme='dark'][data-accent='coral'] { --accent-ink: #FF8467; }
+:root[data-theme='dark'][data-accent='indigo'] { --accent-ink: #9BA3FF; }
+:root[data-theme='dark'][data-accent='emerald'] { --accent-ink: #4FD6AE; }
+:root[data-theme='dark'][data-accent='rose'] { --accent-ink: #FF86AA; }
+
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-softer: color-mix(in srgb, var(--accent) 7%, transparent);
+}
