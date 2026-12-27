@@ -1,6 +1,6 @@
 {
   "name": "gifticon-keeper",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "기프티콘 유효기간 관리 앱",
   "private": true,
   "scripts": {
