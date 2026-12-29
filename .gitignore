@@ -22,3 +22,6 @@ android/local.properties
 
 .DS_Store
 Thumbs.db
+test-results/
+playwright-report/
+android/keystore.properties

@@ -1,0 +1,112 @@
+/* ---------- launch and welcome ---------- */
+
+.splash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; background: var(--bg); }
+.splash-progress { width: 220px; text-align: center; color: var(--ink-2); font-size: 15px; }
+.splash-progress .progress { margin-top: 12px; }
+
+.welcome { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: calc(var(--safe-top) + 9vh) 32px calc(var(--safe-bottom) + 28px); overflow-y: auto; background: var(--surface); animation: fade-in 500ms var(--ease); }
+.welcome h1 { margin: 26px 0 40px; font-size: 32px; font-weight: 700; line-height: 1.24; letter-spacing: -0.035em; }
+.features { display: grid; gap: 26px; padding: 4px 0 12px; }
+.features li { display: flex; align-items: center; gap: 18px; }
+.features svg { color: var(--tint); }
+.features h3 { font-size: 17px; font-weight: 600; }
+.features p { color: var(--ink-2); font-size: 15px; line-height: 1.4; }
+
+/* ---------- home ---------- */
+
+.select-bar { position: absolute; z-index: 7; inset: auto 0 0; display: flex; gap: 10px; padding: 14px 20px calc(var(--safe-bottom) + 18px); background: var(--material); backdrop-filter: blur(24px) saturate(180%); border-top: 0.5px solid var(--line); }
+.select-bar > * { flex: 1; }
+
+/* ---------- item ---------- */
+
+.actions { display: flex; gap: 10px; margin: 0 var(--margin) 32px; }
+.actions > .btn { flex: 1; padding: 0 12px; }
+.balance { padding: 16px; }
+.balance b { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+.balance .progress { margin-top: 12px; }
+.row.action > .row-main, .row.action > .row-value { color: var(--ink); }
+button.row.action > .row-main { color: var(--tint); }
+.row-delete { margin: -4px -12px -4px -6px; color: var(--ink-3); }
+
+/* Always light: scanners need dark bars on white, whatever the theme. */
+.present { --ink: #000000; --ink-2: #636369; --fill: rgba(118, 118, 128, 0.12); --surface-raised: #FFFFFF; position: absolute; inset: 0; display: flex; flex-direction: column; padding: var(--safe-top) 0 calc(var(--safe-bottom) + 20px); background: #FFFFFF; color: #000000; color-scheme: light; }
+.present header { display: flex; justify-content: space-between; padding: 4px 8px; }
+.present .icon-btn, .present .btn { color: #000000; }
+.present-title { padding: 12px 28px 0; text-align: center; color: var(--ink-2); }
+.present-title h1 { margin: 2px 0 4px; color: #000000; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.03em; }
+.present-stage { flex: 1; min-height: 0; margin: 16px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.present-stage p { margin-top: 14px; font-size: 21px; font-weight: 600; letter-spacing: 0.02em; user-select: text; text-align: center; }
+.present-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
+.present footer { display: grid; gap: 14px; padding: 0 20px; }
+
+/* ---------- compose ---------- */
+
+.field + span { margin-left: -10px; }
+.form { padding-top: 8px; }
+.form-photo { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 auto 20px; color: var(--tint); font-size: 15px; }
+.form-photo img { max-width: 180px; height: 132px; border-radius: 18px; object-fit: contain; }
+.form-photo span { width: 96px; height: 96px; display: grid; place-items: center; border-radius: 26px; background: var(--fill); }
+.form-status { display: flex; justify-content: center; gap: 7px; margin: 0 28px 16px; color: var(--ink-2); font-size: 14px; }
+.form-status.red { color: var(--red); }
+.form-status.orange { color: var(--orange); }
+.form-status svg { margin-top: 1px; }
+.reading { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24vh 48px 0; text-align: center; color: var(--ink-2); }
+.reading h2 { margin-top: 18px; color: var(--ink); font-size: 22px; font-weight: 700; }
+.reading .progress { width: 200px; margin: 14px 0 20px; }
+.reading-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.reading-thumbs img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; animation: alert-in 260ms var(--spring); }
+.review-open { display: flex; align-items: center; gap: 14px; }
+
+/* ---------- calendar ---------- */
+
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0 12px 24px; touch-action: pan-y; }
+.calendar-weekday { padding-bottom: 6px; text-align: center; color: var(--ink-2); font-size: 12px; font-weight: 600; }
+.calendar-day { display: flex; flex-direction: column; align-items: center; height: 54px; padding-top: 4px; border-top: 0.5px solid var(--line); font-size: 18px; }
+.calendar-day > span:first-child { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; }
+.calendar-day.sunday { color: var(--red); }
+.calendar-day.outside { opacity: 0.32; }
+.calendar-day.today { color: var(--tint); font-weight: 700; }
+.calendar-day.selected > span:first-child { background: var(--ink); color: var(--bg); font-weight: 600; }
+.calendar-day.today.selected > span:first-child { background: var(--accent); color: var(--on-accent); }
+.calendar-dots { display: flex; gap: 3px; height: 6px; margin-top: 2px; color: var(--ink-3); }
+.calendar-dots.urgent { color: var(--red); }
+.calendar-dots.soon { color: var(--orange); }
+.calendar-dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.calendar-none { margin: 0 4px; color: var(--ink-2); font-size: 15px; }
+
+/* ---------- report ---------- */
+
+.chart { padding: 16px 16px 12px; }
+.chart-label { color: var(--ink-2); font-size: 14px; }
+.chart-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+.chart-bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 14px; }
+.chart-bars button { text-align: center; color: var(--ink-2); font-size: 13px; }
+.chart-bars button > span { display: flex; align-items: flex-end; justify-content: center; height: 120px; margin-bottom: 7px; border-bottom: 1px solid var(--line); }
+.chart-bars i { width: 24px; border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 42%, var(--surface)); transition: height 420ms var(--spring), background 200ms; }
+.chart-bars .on { color: var(--ink); font-weight: 600; }
+.chart-bars .on i { background: var(--accent); }
+
+/* ---------- settings ---------- */
+
+.accents { display: flex; gap: 9px; }
+.accents button { position: relative; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; color: #FFFFFF; }
+.accents button::after { content: ''; position: absolute; inset: -9px -5px; }
+
+/* ---------- lock ---------- */
+
+.lock { position: fixed; z-index: 25; inset: 0; display: grid; background: var(--bg); padding: calc(var(--safe-top) + 24px) 24px calc(var(--safe-bottom) + 32px); }
+.lock.sheet-lock { animation: modal-in 420ms var(--spring); }
+.overlay.closing .sheet-lock { animation: modal-out 260ms var(--ease) forwards; }
+.pin { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
+.pin-head { text-align: center; color: var(--ink-2); font-size: 15px; }
+.pin-head h1 { margin-bottom: 4px; color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+.pin-dots { display: flex; justify-content: center; gap: 22px; margin-top: 28px; }
+.pin-dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); transition: background 120ms; }
+.pin-dots i.on { background: var(--ink); }
+.pin-dots.refused { animation: refuse 420ms var(--ease); }
+@keyframes refuse { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+.pin-keys { display: grid; grid-template-columns: repeat(3, 78px); gap: 16px 24px; }
+.pin-keys button { height: 78px; border-radius: 50%; background: var(--fill); font-size: 32px; text-align: center; }
+.pin-keys button:active:not(:disabled) { background: var(--fill-strong); }
+.pin-keys button:disabled { opacity: 0.4; }
+.pin-keys .plain { display: grid; place-items: center; background: none; font-size: 17px; }

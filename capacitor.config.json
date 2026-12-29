@@ -3,18 +3,20 @@
   "appName": "기프티콘 관리",
   "webDir": "www",
   "loggingBehavior": "none",
-  "backgroundColor": "#F7F6F3",
   "android": {
-    "backgroundColor": "#F7F6F3"
+    "minWebViewVersion": 111
   },
   "plugins": {
     "LocalNotifications": {
       "smallIcon": "ic_stat_notify",
-      "iconColor": "#FF5B3A"
+      "iconColor": "#0A66E8"
     },
     "SystemBars": {
       "insetsHandling": "css",
       "style": "DEFAULT"
     }
+  },
+  "server": {
+    "errorPath": "unsupported.html"
   }
 }

@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#17171A</color>
-    <color name="colorPrimaryDark">#17171A</color>
-    <color name="colorAccent">#FF5B3A</color>
-    <color name="splash_background">#F7F6F3</color>
-    <color name="widget_surface">#FFFFFFFF</color>
-    <color name="widget_row">#FFF4F3F0</color>
-    <color name="widget_ink">#FF17171A</color>
-    <color name="widget_sub">#FF8B8B93</color>
-    <color name="widget_accent">#FFFF5B3A</color>
-    <color name="widget_urgent">#FFE5372B</color>
-    <color name="widget_soon">#FFD98200</color>
-    <color name="widget_ok">#FF14976A</color>
+    <color name="brand">#0A66E8</color>
+    <color name="splash_background">#F2F2F7</color>
+    <color name="widget_surface">#FFFFFF</color>
+    <color name="widget_ink">#000000</color>
+    <color name="widget_sub">#636369</color>
+    <color name="widget_accent">#0A66E8</color>
+    <color name="widget_urgent">#D70015</color>
+    <color name="widget_soon">#B25000</color>
 </resources>

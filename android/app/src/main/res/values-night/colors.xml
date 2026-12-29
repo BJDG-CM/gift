@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_background">#0F0F11</color>
-    <color name="widget_surface">#FF1B1B1F</color>
-    <color name="widget_row">#FF26262B</color>
-    <color name="widget_ink">#FFF4F4F5</color>
-    <color name="widget_sub">#FF9A9AA3</color>
-    <color name="widget_urgent">#FFFF6B5E</color>
-    <color name="widget_soon">#FFFFB547</color>
-    <color name="widget_ok">#FF3DD68C</color>
+    <color name="splash_background">#000000</color>
+    <color name="widget_surface">#1C1C1E</color>
+    <color name="widget_ink">#FFFFFF</color>
+    <color name="widget_sub">#A1A1A8</color>
+    <color name="widget_accent">#4D9DFF</color>
+    <color name="widget_urgent">#FF6961</color>
+    <color name="widget_soon">#FFB340</color>
 </resources>

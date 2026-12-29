@@ -2,6 +2,7 @@ package com.gifticonkeeper.app;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -40,10 +41,12 @@ import java.util.concurrent.Executors;
 public class GiftSystemPlugin extends Plugin {
     private static final int SHARED_IMAGE_MAX = 1600;
     private static final int SHARED_IMAGE_LIMIT = 30;
+    private static final String PREFS = "gift_system";
+    private static final String KEY_SECURE = "secure";
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final List<String> sharedImages = new ArrayList<>();
-    private int pendingShareJobs = 0;
+    private int skippedImages = 0;
 
     @Override
     public void load() {
@@ -82,41 +85,48 @@ public class GiftSystemPlugin extends Plugin {
         intent.removeExtra(Intent.EXTRA_STREAM);
 
         final Context context = getContext();
-        synchronized (sharedImages) { pendingShareJobs += 1; }
         worker.execute(() -> {
             int added = 0;
             for (Uri uri : uris) {
-                if (added >= SHARED_IMAGE_LIMIT) break;
-                try {
-                    Bitmap bitmap = ImageUtils.decodeUri(context.getContentResolver(), uri, SHARED_IMAGE_MAX);
-                    if (bitmap == null) continue;
-                    String dataUrl = ImageUtils.toJpegDataUrl(bitmap, 90);
-                    bitmap.recycle();
-                    synchronized (sharedImages) { sharedImages.add(dataUrl); }
-                    added += 1;
-                } catch (Exception | OutOfMemoryError ignored) {
-                    // Skip unreadable images; the rest of the batch still imports.
+                String image = added < SHARED_IMAGE_LIMIT ? readSharedImage(context, uri) : null;
+                synchronized (sharedImages) {
+                    if (image == null) skippedImages += 1;
+                    else sharedImages.add(image);
                 }
+                if (image != null) added += 1;
             }
-            synchronized (sharedImages) { pendingShareJobs -= 1; }
-            JSObject event = new JSObject();
-            event.put("count", added);
-            notifyListeners("sharedImages", event, true);
+            // Retained until the web layer is listening.
+            notifyListeners("sharedImages", new JSObject(), true);
         });
+    }
+
+    /** Returns null for anything that is not a readable image from another app. */
+    private static String readSharedImage(Context context, Uri uri) {
+        // Another app must not be able to point us at our own private files.
+        if (!ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())) return null;
+        if ((context.getPackageName() + ".fileprovider").equals(uri.getAuthority())) return null;
+        try {
+            Bitmap bitmap = ImageUtils.decodeUri(context.getContentResolver(), uri, SHARED_IMAGE_MAX);
+            if (bitmap == null) return null;
+            String dataUrl = ImageUtils.toJpegDataUrl(bitmap, 90);
+            bitmap.recycle();
+            return dataUrl;
+        } catch (Exception | OutOfMemoryError error) {
+            return null;
+        }
     }
 
     @PluginMethod
     public void consumeSharedImages(PluginCall call) {
         JSObject result = new JSObject();
         JSArray images = new JSArray();
-        boolean pending;
         synchronized (sharedImages) {
             for (String image : sharedImages) images.put(image);
+            result.put("skipped", skippedImages);
             sharedImages.clear();
-            pending = pendingShareJobs > 0;
+            skippedImages = 0;
         }
         result.put("images", images);
-        result.put("pending", pending);
         call.resolve(result);
     }
 
@@ -198,11 +208,11 @@ public class GiftSystemPlugin extends Plugin {
     @PluginMethod
     public void updateWidget(PluginCall call) {
         JSArray items = call.getArray("items", new JSArray());
-        JSObject summary = call.getObject("summary", new JSObject());
+        boolean locked = Boolean.TRUE.equals(call.getBoolean("locked", false));
         SharedPreferences prefs = getContext().getSharedPreferences(GiftWidgetProvider.PREFS, Context.MODE_PRIVATE);
         prefs.edit()
             .putString(GiftWidgetProvider.KEY_ITEMS, items.toString())
-            .putString(GiftWidgetProvider.KEY_SUMMARY, summary.toString())
+            .putBoolean(GiftWidgetProvider.KEY_LOCKED, locked)
             .apply();
         GiftWidgetProvider.refreshAll(getContext());
         call.resolve();
@@ -217,7 +227,6 @@ public class GiftSystemPlugin extends Plugin {
         int status = BiometricManager.from(getContext()).canAuthenticate(AUTHENTICATORS);
         JSObject result = new JSObject();
         result.put("available", status == BiometricManager.BIOMETRIC_SUCCESS);
-        result.put("enrolled", status != BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED);
         call.resolve(result);
     }
 
@@ -240,7 +249,6 @@ public class GiftSystemPlugin extends Plugin {
                 public void onAuthenticationError(int errorCode, CharSequence errString) {
                     JSObject response = new JSObject();
                     response.put("success", false);
-                    response.put("error", String.valueOf(errString));
                     call.resolve(response);
                 }
             });
@@ -273,14 +281,27 @@ public class GiftSystemPlugin extends Plugin {
         }
     }
 
+    /** Whether screenshots and the recents preview were blocked last time. */
+    static boolean isSecure(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_SECURE, false);
+    }
+
     @PluginMethod
     public void setSecure(PluginCall call) {
         boolean enabled = Boolean.TRUE.equals(call.getBoolean("enabled", false));
+        getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_SECURE, enabled).apply();
         getActivity().runOnUiThread(() -> {
             if (enabled) getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
             else getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
             call.resolve();
         });
+    }
+
+    /** Lets the launch screen go once there is something to show. */
+    @PluginMethod
+    public void contentReady(PluginCall call) {
+        getActivity().runOnUiThread(() -> ((MainActivity) getActivity()).onContentReady());
+        call.resolve();
     }
 
     @Override

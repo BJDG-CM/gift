@@ -40,12 +40,6 @@ public class GiftOcrPlugin extends Plugin {
         imageExecutor.execute(() -> analyzeInBackground(call, dataUrl));
     }
 
-    /** Kept for callers built against the 1.x plugin surface. */
-    @PluginMethod
-    public void recognize(PluginCall call) {
-        analyze(call);
-    }
-
     private void analyzeInBackground(PluginCall call, String dataUrl) {
         final Bitmap bitmap;
         try {
